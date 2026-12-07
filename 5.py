@@ -1,4 +1,4 @@
-from itertools import combinations, product
+from itertools import product
 
 def press(screen, button):
     prev = screen
@@ -24,13 +24,13 @@ for seq in product(range(len(buttons)), repeat=3):
         screen = press(screen, buttons[b])
     results.add(screen)
 print("Part 1:", sum(results))
-cache, stack = {}, [0]
-while stack:
-    screen = stack.pop()
+seen, to_try = set(), {0}
+while to_try:
+    screen = to_try.pop()
     for b in range(len(buttons)):
-        if not (screen, b) in cache.keys():
+        if not (screen, b) in seen:
             result = press(screen, buttons[b])
-            cache[(screen, b)] = result
+            seen.add((screen, b))
             results.add(result)
-            stack.append(result)
+            to_try.add(result)
 print("Part 2:", sum(results))
